@@ -1,0 +1,18 @@
+{
+  "name": "dazuka-search-engine",
+  "version": "1.1.0",
+  "description": "Semantic & NLP Search Engine for Websites, Tools, and Tutorials",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "node server/db/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
