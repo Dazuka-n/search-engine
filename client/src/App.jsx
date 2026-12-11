@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, SearchX } from 'lucide-react';
 import { toolsApi } from './api/toolsApi';
 import { useDebounce } from './hooks/useDebounce';
@@ -29,8 +29,9 @@ export function App() {
   const [toast, setToast] = useState('');
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('wag-theme');
-    return saved === 'light' ? 'light' : 'dark';
+    return saved === 'dark' ? 'dark' : 'light';
   });
+  const cursorRef = useRef(null);
 
   const debouncedQuery = useDebounce(query, 180);
 
@@ -43,6 +44,39 @@ export function App() {
     }
     localStorage.setItem('wag-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    const pointer = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (!pointer.matches) return undefined;
+
+    document.documentElement.classList.add('cursor-ready');
+    const moveCursor = (event) => {
+      const cursor = cursorRef.current;
+      if (!cursor) return;
+      cursor.style.left = `${event.clientX}px`;
+      cursor.style.top = `${event.clientY}px`;
+      cursor.classList.add('cursor-visible');
+      const target = event.target instanceof Element
+        ? event.target.closest('a, button, input, select, textarea, [role="button"]')
+        : null;
+      cursor.classList.toggle('is-hovering', Boolean(target));
+    };
+    const hideCursor = () => cursorRef.current?.classList.remove('cursor-visible', 'is-hovering');
+    const updatePointerMode = () => {
+      document.documentElement.classList.toggle('cursor-ready', pointer.matches);
+      if (!pointer.matches) hideCursor();
+    };
+
+    window.addEventListener('pointermove', moveCursor, { passive: true });
+    window.addEventListener('pointerleave', hideCursor);
+    pointer.addEventListener('change', updatePointerMode);
+    return () => {
+      window.removeEventListener('pointermove', moveCursor);
+      window.removeEventListener('pointerleave', hideCursor);
+      pointer.removeEventListener('change', updatePointerMode);
+      document.documentElement.classList.remove('cursor-ready');
+    };
+  }, []);
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -93,8 +127,14 @@ export function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-zinc-50 text-zinc-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="app-shell relative min-h-screen transition-colors">
       <FloatingBackdrop />
+      <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
+        <span className="cursor-arm cursor-arm--top" />
+        <span className="cursor-arm cursor-arm--right" />
+        <span className="cursor-arm cursor-arm--bottom" />
+        <span className="cursor-arm cursor-arm--left" />
+      </div>
 
       <Navbar
         totalIndexed={totalIndexed}
@@ -104,7 +144,7 @@ export function App() {
         onResetHome={resetAll}
       />
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <main className="page-frame mx-auto max-w-6xl px-4 pb-16 sm:px-6">
         <SearchHero
           query={query}
           onQueryChange={setQuery}
@@ -124,7 +164,7 @@ export function App() {
           onViewModeChange={setViewMode}
         />
 
-        <div className="mt-4 mb-4 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="result-meta mt-4 mb-4 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
           <span>
             {debouncedQuery.trim()
               ? `Showing ${results.length} semantic match${results.length === 1 ? '' : 'es'} for “${debouncedQuery.trim()}”`
@@ -133,7 +173,7 @@ export function App() {
         </div>
 
         {error && (
-          <div className="mb-6 rounded-2xl border border-red-500/25 bg-red-500/10 p-4 text-sm text-red-500">
+          <div className="status-error mb-6 rounded-2xl border border-red-500/25 bg-red-500/10 p-4 text-sm text-red-500">
             {error}
           </div>
         )}
@@ -143,12 +183,12 @@ export function App() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-52 animate-pulse rounded-2xl border border-zinc-200 bg-white/70 p-5 dark:border-zinc-800 dark:bg-zinc-900/50"
+                className="tool-skeleton h-52 animate-pulse rounded-2xl border border-zinc-200 bg-white/70 p-5 dark:border-zinc-800 dark:bg-zinc-900/50"
               />
             ))}
           </div>
         ) : results.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-16 text-center backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/40">
+          <div className="empty-state rounded-2xl border border-dashed border-zinc-300 bg-white/70 px-6 py-16 text-center backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/40">
             <SearchX className="mx-auto h-10 w-10 text-zinc-400" />
             <h3 className="mt-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">
               No matching web apps found
@@ -189,7 +229,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-zinc-200 py-6 text-center text-xs text-zinc-400 dark:border-zinc-800/80 dark:text-zinc-500">
+      <footer className="app-footer border-t border-zinc-200 py-6 text-center text-xs text-zinc-400 dark:border-zinc-800/80 dark:text-zinc-500">
         Web App Guy MVP &middot; Dummy dataset active &middot; Ready for V2: URL health checks, region availability, voting &amp; AI assessment.
       </footer>
 

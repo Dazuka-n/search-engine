@@ -29,16 +29,16 @@ export function SearchHero({ query, onQueryChange, intent, modalOpen }) {
   }, [modalOpen]);
 
   return (
-    <section className="pt-10 pb-6 text-center sm:pt-14 sm:pb-8">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-600 dark:text-indigo-300">
+    <section className="search-hero pt-10 pb-6 text-center sm:pt-14 sm:pb-8">
+      <div className="search-hero-inner mx-auto max-w-3xl">
+        <div className="hero-kicker mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-1 text-xs font-medium text-indigo-600 dark:text-indigo-300">
           <Wand2 className="h-3.5 w-3.5" />
           <span>Your smart guide to the best web apps &amp; tutorials</span>
         </div>
 
-        <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+        <h1 className="hero-title text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
           Tell Web App Guy what you need.{' '}
-          <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
+          <span className="hero-title-accent bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
             Get the right tool.
           </span>
         </h1>
@@ -46,10 +46,8 @@ export function SearchHero({ query, onQueryChange, intent, modalOpen }) {
           Natural-language semantic search that understands your task, intent, and budget—not just exact keywords.
         </p>
 
-        {/* Glowing Search Input */}
-        <div className="group relative mt-7">
-          <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 opacity-20 blur transition duration-300 group-focus-within:opacity-45" />
-          <div className="relative flex items-center rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xl shadow-zinc-900/5 transition focus-within:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-900/95 dark:shadow-black/40">
+        <div className="search-control group relative mt-7">
+          <div className="search-control-inner relative flex items-center rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xl shadow-zinc-900/5 transition focus-within:border-indigo-500 dark:border-zinc-800 dark:bg-zinc-900/95 dark:shadow-black/40">
             <Search className="ml-3.5 h-5 w-5 shrink-0 text-indigo-500" />
             <input
               ref={inputRef}
@@ -80,24 +78,22 @@ export function SearchHero({ query, onQueryChange, intent, modalOpen }) {
           </div>
         </div>
 
-        {/* Example Prompts */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <div className="example-prompts mt-4 flex flex-wrap items-center justify-center gap-2">
           <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">Try asking:</span>
           {EXAMPLE_QUERIES.map((item) => (
             <button
               key={item.query}
               type="button"
               onClick={() => onQueryChange(item.query)}
-              className="rounded-full border border-zinc-200 bg-white/90 px-3 py-1 text-xs font-medium text-zinc-600 transition hover:-translate-y-0.5 hover:border-indigo-400/50 hover:bg-indigo-500/10 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:border-indigo-500/40 dark:hover:text-indigo-300"
+              className="example-query rounded-full border border-zinc-200 bg-white/90 px-3 py-1 text-xs font-medium text-zinc-600 transition hover:-translate-y-0.5 hover:border-indigo-400/50 hover:bg-indigo-500/10 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:border-indigo-500/40 dark:hover:text-indigo-300"
             >
               {item.label}
             </button>
           ))}
         </div>
 
-        {/* NLP Understanding Strip */}
         {intent && query.trim() && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-3.5 py-2.5 text-left text-xs backdrop-blur-sm dark:bg-indigo-500/10">
+          <div className="intent-strip mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-500/20 bg-indigo-500/5 px-3.5 py-2.5 text-left text-xs backdrop-blur-sm dark:bg-indigo-500/10">
             <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400">
               <Sparkles className="h-3.5 w-3.5" />
               NLP Understood:
