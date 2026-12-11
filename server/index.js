@@ -9,11 +9,11 @@ if (seededCount > 0) {
 
 const app = createApp();
 const server = app.listen(env.port, () => {
-  console.log(`Dazuka Search Engine running at http://localhost:${env.port}`);
+  console.log(`Search Engine running at http://localhost:${env.port}`);
 });
 
 function shutdown(signal) {
-  console.log(`\n[${signal}] Shutting down gracefully...`);
+  console.log(`\n[${signal}] Shutting Down Gracefully...`);
   server.close(() => {
     process.exit(0);
   });

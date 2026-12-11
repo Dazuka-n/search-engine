@@ -12,12 +12,12 @@ export function FilterBar({
   onViewModeChange
 }) {
   return (
-    <section className="flex flex-col gap-3 border-b border-zinc-200 pb-4 lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800/80">
-      <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by category">
+    <section className="filter-bar flex flex-col gap-3 border-b border-zinc-200 pb-4 lg:flex-row lg:items-center lg:justify-between dark:border-zinc-800/80">
+      <div className="category-tabs flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by category">
         <button
           type="button"
           onClick={() => onSelectCategory('All')}
-          className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+          className={`category-tab rounded-full px-3 py-1.5 text-xs font-medium transition ${
             selectedCategory === 'All'
               ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
               : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
@@ -32,7 +32,7 @@ export function FilterBar({
               key={cat.category}
               type="button"
               onClick={() => onSelectCategory(cat.category)}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
+              className={`category-tab rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 active
                   ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'
@@ -47,12 +47,12 @@ export function FilterBar({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="filter-controls flex flex-wrap items-center gap-2">
         <select
           value={pricing}
           onChange={(e) => onPricingChange(e.target.value)}
           aria-label="Filter by pricing"
-          className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+          className="filter-select rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
         >
           <option value="All">All Pricing</option>
           <option value="Free">Free</option>
@@ -65,14 +65,14 @@ export function FilterBar({
           value={sort}
           onChange={(e) => onSortChange(e.target.value)}
           aria-label="Sort results"
-          className="rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+          className="filter-select rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
         >
           <option value="relevance">Sort: Best Match</option>
           <option value="rating">Sort: Highest Rated</option>
           <option value="name">Sort: Name (A–Z)</option>
         </select>
 
-        <div className="flex items-center rounded-xl border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="view-toggle flex items-center rounded-xl border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
           <button
             type="button"
             onClick={() => onViewModeChange('grid')}

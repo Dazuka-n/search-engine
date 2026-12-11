@@ -34,7 +34,7 @@ export function ToolCard({ tool, index, viewMode, onTagClick, onOpenDetails }) {
     return (
       <article
         style={delayStyle}
-        className="animate-card-in group flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/90 bg-white/90 p-4 backdrop-blur-sm transition hover:border-indigo-500/40 hover:shadow-md hover:shadow-zinc-900/5 sm:flex-row sm:items-center dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:hover:border-indigo-500/40 dark:hover:bg-zinc-900"
+        className="tool-card tool-card--list animate-card-in group flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/90 bg-white/90 p-4 backdrop-blur-sm transition hover:border-indigo-500/40 hover:shadow-md hover:shadow-zinc-900/5 sm:flex-row sm:items-center dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:hover:border-indigo-500/40 dark:hover:bg-zinc-900"
       >
         <div className="flex min-w-0 flex-1 items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 text-sm font-bold text-indigo-600 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-indigo-400">
@@ -111,7 +111,7 @@ export function ToolCard({ tool, index, viewMode, onTagClick, onOpenDetails }) {
   return (
     <article
       style={delayStyle}
-      className="animate-card-in group flex flex-col rounded-2xl border border-zinc-200/90 bg-white/90 p-5 backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-500/45 hover:shadow-xl hover:shadow-indigo-500/5 dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:hover:border-indigo-500/45 dark:hover:bg-zinc-900 dark:hover:shadow-black/40"
+      className="tool-card animate-card-in group flex flex-col rounded-2xl border border-zinc-200/90 bg-white/90 p-5 backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-indigo-500/45 hover:shadow-xl hover:shadow-indigo-500/5 dark:border-zinc-800/90 dark:bg-zinc-900/75 dark:hover:border-indigo-500/45 dark:hover:bg-zinc-900 dark:hover:shadow-black/40"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
